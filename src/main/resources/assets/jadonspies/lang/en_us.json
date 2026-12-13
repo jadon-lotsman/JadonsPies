@@ -1,0 +1,13 @@
+{
+  "itemGroup.jadonspies": "Example Mod Tab",
+  "block.jadonspies.example_block": "Example Block",
+  "item.jadonspies.example_item": "Example Item",
+
+  "jadonspies.configuration.title": "Jadon's Pies Configs",
+  "jadonspies.configuration.section.jadonspies.common.toml": "Jadon's Pies Configs",
+  "jadonspies.configuration.section.jadonspies.common.toml.title": "Jadon's Pies Configs",
+  "jadonspies.configuration.items": "Item List",
+  "jadonspies.configuration.logDirtBlock": "Log Dirt Block",
+  "jadonspies.configuration.magicNumberIntroduction": "Magic Number Text",
+  "jadonspies.configuration.magicNumber": "Magic Number"
+}
