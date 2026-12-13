@@ -1,5 +1,6 @@
 package io.github.jadonlotsman.jadonspies;
 
+import net.minecraft.world.item.*;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -8,10 +9,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -37,9 +34,28 @@ public class JadonsPies {
     public static final String MODID = "jadonspies";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
-
     public JadonsPies(IEventBus modEventBus, ModContainer modContainer) {
-        ITEMS.register(modEventBus);
+        FoodItems.ITEMS.register(modEventBus);
+        modEventBus.addListener(this::addCreative);
+    }
+
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.insertAfter(
+                    Items.PUMPKIN_PIE.getDefaultInstance(),
+                    FoodItems.APPLE_PIE.get().getDefaultInstance(),
+                    CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+            );
+            event.insertAfter(
+                    FoodItems.APPLE_PIE.get().getDefaultInstance(),
+                    FoodItems.SWEET_BERRY_PIE.get().getDefaultInstance(),
+                    CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+            );
+            event.insertAfter(
+                    FoodItems.SWEET_BERRY_PIE.get().getDefaultInstance(),
+                    FoodItems.COCOA_PIE.get().getDefaultInstance(),
+                    CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+            );
+        }
     }
 }
