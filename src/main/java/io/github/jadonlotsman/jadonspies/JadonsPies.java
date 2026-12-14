@@ -48,6 +48,11 @@ public class JadonsPies {
             );
             event.insertAfter(
                     FoodItems.APPLE_PIE.get().getDefaultInstance(),
+                    FoodItems.HONEY_PIE.get().getDefaultInstance(),
+                    CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+            );
+            event.insertAfter(
+                    FoodItems.HONEY_PIE.get().getDefaultInstance(),
                     FoodItems.SWEET_BERRY_PIE.get().getDefaultInstance(),
                     CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
             );

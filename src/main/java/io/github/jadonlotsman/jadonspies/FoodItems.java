@@ -1,7 +1,10 @@
 package io.github.jadonlotsman.jadonspies;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -30,6 +33,25 @@ public class FoodItems {
             new Item.Properties().food(new FoodProperties.Builder()
                     .nutrition(5)
                     .saturationModifier(0.5F)
+                    .build())
+    );
+
+    public static final DeferredItem<Item> HONEY_PIE = ITEMS.registerItem(
+            "honey_pie",
+            properties -> new Item(properties) {
+                @Override
+                public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
+                    net.minecraft.world.item.ItemStack result = super.finishUsingItem(stack, level, livingEntity);
+                    if (!level.isClientSide) {
+                        livingEntity.removeEffect(net.minecraft.world.effect.MobEffects.POISON);
+                    }
+                    return result;
+                }
+            },
+            new Item.Properties().food(new FoodProperties.Builder()
+                    .nutrition(6)
+                    .saturationModifier(0.8F)
+                    .alwaysEdible()
                     .build())
     );
 }
