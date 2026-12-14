@@ -16,7 +16,7 @@ public class FoodItems {
             "apple_pie",
             new Item.Properties().food(new FoodProperties.Builder()
                     .nutrition(8)
-                    .saturationModifier(0.6F)
+                    .saturationModifier(0.8F)
                     .build())
     );
 
@@ -34,7 +34,7 @@ public class FoodItems {
             },
             new Item.Properties().food(new FoodProperties.Builder()
                     .nutrition(6)
-                    .saturationModifier(0.8F)
+                    .saturationModifier(0.6F)
                     .alwaysEdible()
                     .build())
     );
@@ -42,16 +42,16 @@ public class FoodItems {
     public static final DeferredItem<Item> SWEET_BERRY_PIE = ITEMS.registerSimpleItem(
             "sweet_berry_pie",
             new Item.Properties().food(new FoodProperties.Builder()
-                    .nutrition(5)
-                    .saturationModifier(0.5F)
+                    .nutrition(6)
+                    .saturationModifier(0.55F)
                     .build())
     );
 
     public static final DeferredItem<Item> COCOA_PIE = ITEMS.registerSimpleItem(
             "cocoa_pie",
             new Item.Properties().food(new FoodProperties.Builder()
-                    .nutrition(6)
-                    .saturationModifier(0.4F)
+                    .nutrition(8)
+                    .saturationModifier(0.6F)
                     .build())
     );
 
@@ -59,7 +59,7 @@ public class FoodItems {
             "chicken_pie",
             new Item.Properties().food(new FoodProperties.Builder()
                     .nutrition(10)
-                    .saturationModifier(0.8F)
+                    .saturationModifier(0.6F)
                     .build())
     );
 }

@@ -10,10 +10,7 @@
         "item": "minecraft:baked_potato"
       },
       {
-        "item": "minecraft:brown_mushroom"
-      },
-      {
-        "item": "minecraft:red_mushroom"
+        "tag": "c:mushrooms"
       }
     ],
     {

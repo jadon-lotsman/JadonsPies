@@ -15,8 +15,8 @@ public class FoodModifier {
     public static void onModifyComponents(ModifyDefaultComponentsEvent event) {
         event.modify(Items.PUMPKIN_PIE, builder -> {
             FoodProperties newFood = new FoodProperties.Builder()
-                    .nutrition(6)
-                    .saturationModifier(0.5F)
+                    .nutrition(8)
+                    .saturationModifier(0.7F)
                     .build();
 
             builder.set(DataComponents.FOOD, newFood);
