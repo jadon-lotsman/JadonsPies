@@ -20,22 +20,6 @@ public class FoodItems {
                     .build())
     );
 
-    public static final DeferredItem<Item> COCOA_PIE = ITEMS.registerSimpleItem(
-            "cocoa_pie",
-            new Item.Properties().food(new FoodProperties.Builder()
-                    .nutrition(6)
-                    .saturationModifier(0.4F)
-                    .build())
-    );
-
-    public static final DeferredItem<Item> SWEET_BERRY_PIE = ITEMS.registerSimpleItem(
-            "sweet_berry_pie",
-            new Item.Properties().food(new FoodProperties.Builder()
-                    .nutrition(5)
-                    .saturationModifier(0.5F)
-                    .build())
-    );
-
     public static final DeferredItem<Item> HONEY_PIE = ITEMS.registerItem(
             "honey_pie",
             properties -> new Item(properties) {
@@ -52,6 +36,30 @@ public class FoodItems {
                     .nutrition(6)
                     .saturationModifier(0.8F)
                     .alwaysEdible()
+                    .build())
+    );
+
+    public static final DeferredItem<Item> SWEET_BERRY_PIE = ITEMS.registerSimpleItem(
+            "sweet_berry_pie",
+            new Item.Properties().food(new FoodProperties.Builder()
+                    .nutrition(5)
+                    .saturationModifier(0.5F)
+                    .build())
+    );
+
+    public static final DeferredItem<Item> COCOA_PIE = ITEMS.registerSimpleItem(
+            "cocoa_pie",
+            new Item.Properties().food(new FoodProperties.Builder()
+                    .nutrition(6)
+                    .saturationModifier(0.4F)
+                    .build())
+    );
+
+    public static final DeferredItem<Item> CHICKEN_PIE = ITEMS.registerSimpleItem(
+            "chicken_pie",
+            new Item.Properties().food(new FoodProperties.Builder()
+                    .nutrition(10)
+                    .saturationModifier(0.8F)
                     .build())
     );
 }

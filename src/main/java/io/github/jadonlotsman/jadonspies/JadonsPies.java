@@ -61,6 +61,11 @@ public class JadonsPies {
                     FoodItems.COCOA_PIE.get().getDefaultInstance(),
                     CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
             );
+            event.insertAfter(
+                    FoodItems.COCOA_PIE.get().getDefaultInstance(),
+                    FoodItems.CHICKEN_PIE.get().getDefaultInstance(),
+                    CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+            );
         }
     }
 }
