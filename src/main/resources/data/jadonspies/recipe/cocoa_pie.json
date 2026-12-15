@@ -6,13 +6,13 @@
       "item": "minecraft:cocoa_beans"
     },
     {
-      "item": "minecraft:wheat"
-    },
-    {
       "item": "minecraft:sugar"
     },
     {
       "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:wheat"
     }
   ],
   "result": {

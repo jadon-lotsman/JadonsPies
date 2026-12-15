@@ -18,7 +18,7 @@ public class FoodItems {
             "apple_pie",
             new Item.Properties().food(new FoodProperties.Builder()
                     .nutrition(8)
-                    .saturationModifier(0.8F)
+                    .saturationModifier(0.85F)
                     .build())
     );
 
@@ -35,8 +35,8 @@ public class FoodItems {
                 }
             },
             new Item.Properties().food(new FoodProperties.Builder()
-                    .nutrition(6)
-                    .saturationModifier(0.6F)
+                    .nutrition(7)
+                    .saturationModifier(0.65F)
                     .alwaysEdible()
                     .build())
     );
@@ -53,7 +53,7 @@ public class FoodItems {
             "cocoa_pie",
             new Item.Properties().food(new FoodProperties.Builder()
                     .nutrition(8)
-                    .saturationModifier(0.6F)
+                    .saturationModifier(0.7F)
                     .build())
     );
 
@@ -61,15 +61,51 @@ public class FoodItems {
             "chicken_pie",
             new Item.Properties().food(new FoodProperties.Builder()
                     .nutrition(10)
+                    .saturationModifier(0.7F)
+                    .build())
+    );
+
+    public static final DeferredItem<Item> CARROT_PIE = ITEMS.registerSimpleItem(
+            "carrot_pie",
+            new Item.Properties().food(new FoodProperties.Builder()
+                    .nutrition(8)
+                    .saturationModifier(0.55F)
+                    .build())
+    );
+
+    public static final DeferredItem<Item> BEETROOT_PIE = ITEMS.registerSimpleItem(
+            "beetroot_pie",
+            new Item.Properties().food(new FoodProperties.Builder()
+                    .nutrition(7)
+                    .saturationModifier(0.55F)
+                    .build())
+    );
+
+    public static final DeferredItem<Item> POTATO_PIE = ITEMS.registerSimpleItem(
+            "potato_pie",
+            new Item.Properties().food(new FoodProperties.Builder()
+                    .nutrition(7)
+                    .saturationModifier(0.6F)
+                    .build())
+    );
+
+    public static final DeferredItem<Item> MUSHROOM_PIE = ITEMS.registerSimpleItem(
+            "mushroom_pie",
+            new Item.Properties().food(new FoodProperties.Builder()
+                    .nutrition(6)
                     .saturationModifier(0.6F)
                     .build())
     );
 
     private static final List<DeferredItem<? extends Item>> ORDERED_TAB_PIES = List.of(
+            POTATO_PIE,
+            CARROT_PIE,
+            BEETROOT_PIE,
             APPLE_PIE,
             HONEY_PIE,
             SWEET_BERRY_PIE,
             COCOA_PIE,
+            MUSHROOM_PIE,
             CHICKEN_PIE
     );
 
