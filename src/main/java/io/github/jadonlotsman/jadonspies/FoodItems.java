@@ -2,11 +2,13 @@ package io.github.jadonlotsman.jadonspies;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.List;
 
 public class FoodItems {
     public static final DeferredRegister.Items ITEMS =
@@ -62,4 +64,23 @@ public class FoodItems {
                     .saturationModifier(0.6F)
                     .build())
     );
+
+    private static final List<DeferredItem<? extends Item>> ORDERED_TAB_PIES = List.of(
+            APPLE_PIE,
+            HONEY_PIE,
+            SWEET_BERRY_PIE,
+            COCOA_PIE,
+            CHICKEN_PIE
+    );
+
+    public static void onBuildCreativeTabContents(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() != CreativeModeTabs.FOOD_AND_DRINKS) return;
+
+        ItemStack last = Items.PUMPKIN_PIE.getDefaultInstance();
+        for (DeferredItem<? extends Item> deferred : ORDERED_TAB_PIES) {
+            ItemStack current = deferred.get().getDefaultInstance();
+            event.insertAfter(last, current, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            last = current;
+        }
+    }
 }
