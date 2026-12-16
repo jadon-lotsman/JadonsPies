@@ -18,30 +18,30 @@ public class ModFoodItems {
     public static final DeferredItem<Item> APPLE_PIE
             = registerFood("apple_pie", 8, 0.8F);
 
-    public static final DeferredItem<Item> HONEY_PIE
-            = registerFood("honey_pie", 7, 0.65F, true,
-            livingEntity -> livingEntity.removeEffectsCuredBy(EffectCures.HONEY));
-
-    public static final DeferredItem<Item> SWEET_BERRY_PIE
-            = registerFood("sweet_berry_pie", 6, 0.55F);
-
-    public static final DeferredItem<Item> COCOA_PIE
-            = registerFood("cocoa_pie", 8, 0.7F);
-
-    public static final DeferredItem<Item> CHICKEN_PIE
-            = registerFood("chicken_pie", 10, 0.7F);
+    public static final DeferredItem<Item> BEETROOT_PIE
+            = registerFood("beetroot_pie", 7, 0.55F);
 
     public static final DeferredItem<Item> CARROT_PIE
             = registerFood("carrot_pie", 8, 0.55F);
 
-    public static final DeferredItem<Item> BEETROOT_PIE
-            = registerFood("beetroot_pie", 7, 0.55F);
+    public static final DeferredItem<Item> CHICKEN_PIE
+            = registerFood("chicken_pie", 10, 0.7F);
+
+    public static final DeferredItem<Item> COCOA_PIE
+            = registerFood("cocoa_pie", 8, 0.7F);
+
+    public static final DeferredItem<Item> HONEY_PIE
+            = registerFood("honey_pie", 7, 0.65F, true,
+            livingEntity -> livingEntity.removeEffectsCuredBy(EffectCures.HONEY));
+
+    public static final DeferredItem<Item> MUSHROOM_PIE
+            = registerFood("mushroom_pie", 6, 0.6F);
 
     public static final DeferredItem<Item> POTATO_PIE
             = registerFood("potato_pie", 7, 0.6F);
 
-    public static final DeferredItem<Item> MUSHROOM_PIE
-            = registerFood("mushroom_pie", 6, 0.6F);
+    public static final DeferredItem<Item> SWEET_BERRY_PIE
+            = registerFood("sweet_berry_pie", 6, 0.55F);
 
 
     private static DeferredItem<Item> registerFood(String name, int nutrition, float saturation) {
