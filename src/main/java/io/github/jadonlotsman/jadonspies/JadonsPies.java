@@ -13,6 +13,6 @@ public class JadonsPies {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public JadonsPies(IEventBus modEventBus, ModContainer modContainer) {
-        FoodItems.ITEMS.register(modEventBus);
+        ModFoodItems.ITEMS.register(modEventBus);
     }
 }

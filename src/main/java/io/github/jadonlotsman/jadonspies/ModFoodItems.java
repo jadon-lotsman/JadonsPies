@@ -2,21 +2,17 @@ package io.github.jadonlotsman.jadonspies;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.EffectCures;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import javax.annotation.Nullable;
-import java.util.List;
 import java.util.function.Consumer;
 
-@EventBusSubscriber(modid = JadonsPies.MODID)
-public class FoodItems {
+public class ModFoodItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(JadonsPies.MODID);
 
     public static final DeferredItem<Item> APPLE_PIE
@@ -47,6 +43,7 @@ public class FoodItems {
     public static final DeferredItem<Item> MUSHROOM_PIE
             = registerFood("mushroom_pie", 6, 0.6F);
 
+
     private static DeferredItem<Item> registerFood(String name, int nutrition, float saturation) {
         return registerFood(name, nutrition, saturation, false, null);
     }
@@ -74,30 +71,6 @@ public class FoodItems {
                     return result;
                 }
             }, new Item.Properties().food(foodProps));
-        }
-    }
-
-    private static final List<DeferredItem<? extends Item>> PIE_TAB_ORDER = List.of(
-            POTATO_PIE,
-            CARROT_PIE,
-            BEETROOT_PIE,
-            MUSHROOM_PIE,
-            CHICKEN_PIE,
-            APPLE_PIE,
-            HONEY_PIE,
-            SWEET_BERRY_PIE,
-            COCOA_PIE
-    );
-
-    @SubscribeEvent
-    public static void onBuildCreativeTabContents(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() != CreativeModeTabs.FOOD_AND_DRINKS) return;
-
-        ItemStack last = Items.PUMPKIN_PIE.getDefaultInstance();
-        for (DeferredItem<? extends Item> deferred : PIE_TAB_ORDER) {
-            ItemStack current = deferred.get().getDefaultInstance();
-            event.insertAfter(last, current, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            last = current;
         }
     }
 }
