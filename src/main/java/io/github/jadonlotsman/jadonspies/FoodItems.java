@@ -4,12 +4,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
 
+@EventBusSubscriber(modid = JadonsPies.MODID)
 public class FoodItems {
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(JadonsPies.MODID);
@@ -109,6 +112,7 @@ public class FoodItems {
             CHICKEN_PIE
     );
 
+    @SubscribeEvent
     public static void onBuildCreativeTabContents(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() != CreativeModeTabs.FOOD_AND_DRINKS) return;
 

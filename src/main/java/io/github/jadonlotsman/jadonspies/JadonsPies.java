@@ -14,6 +14,5 @@ public class JadonsPies {
 
     public JadonsPies(IEventBus modEventBus, ModContainer modContainer) {
         FoodItems.ITEMS.register(modEventBus);
-        modEventBus.addListener(FoodItems::onBuildCreativeTabContents);
     }
 }
