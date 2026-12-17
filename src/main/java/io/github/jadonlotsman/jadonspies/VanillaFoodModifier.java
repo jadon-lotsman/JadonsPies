@@ -14,7 +14,7 @@ public class VanillaFoodModifier {
         event.modify(Items.PUMPKIN_PIE, builder -> {
             FoodProperties newFood = new FoodProperties.Builder()
                     .nutrition(8)
-                    .saturationModifier(0.7F)
+                    .saturationModifier(0.55F)
                     .build();
 
             builder.set(DataComponents.FOOD, newFood);

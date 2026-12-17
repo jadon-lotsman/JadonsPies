@@ -1,5 +1,7 @@
 package io.github.jadonlotsman.jadonspies;
 
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -16,29 +18,33 @@ public class ModFoodItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(JadonsPies.MODID);
 
     public static final DeferredItem<Item> APPLE_PIE
-            = registerFood("apple_pie", 8, 0.8F);
+            = registerFood("apple_pie", 10, 0.6F);
 
     public static final DeferredItem<Item> BAKED_APPLE
-            = registerFood("baked_apple", 5, 0.3F, 16);
+            = registerFood("baked_apple", 5, 0.35F, 16);
 
     public static final DeferredItem<Item> BEETROOT_PIE
-            = registerFood("beetroot_pie", 7, 0.55F);
+            = registerFood("beetroot_pie", 6, 0.55F);
 
     public static final DeferredItem<Item> CARROT_PIE
-            = registerFood("carrot_pie", 8, 0.55F);
+            = registerFood("carrot_pie", 8, 0.48F);
 
     public static final DeferredItem<Item> CHICKEN_PIE
-            = registerFood("chicken_pie", 10, 0.7F);
+            = registerFood("chicken_pie", 10, 0.65F);
 
     public static final DeferredItem<Item> COCOA_PIE
             = registerFood("cocoa_pie", 8, 0.7F);
 
     public static final DeferredItem<Item> HONEY_PIE
             = registerFood("honey_pie", 7, 0.65F, true,
-            livingEntity -> livingEntity.removeEffectsCuredBy(EffectCures.HONEY));
+            livingEntity ->
+            {
+                livingEntity.removeEffectsCuredBy(EffectCures.HONEY);
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100));
+            });
 
     public static final DeferredItem<Item> MUSHROOM_PIE
-            = registerFood("mushroom_pie", 6, 0.6F);
+            = registerFood("mushroom_pie", 6, 0.55F);
 
     public static final DeferredItem<Item> POTATO_PIE
             = registerFood("potato_pie", 7, 0.6F);
