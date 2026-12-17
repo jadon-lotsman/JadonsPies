@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 160,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "minecraft:apple"
+  },
+  "result": {
+    "id": "jadonspies:baked_apple"
+  }
+}

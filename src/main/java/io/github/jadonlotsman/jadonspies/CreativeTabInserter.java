@@ -26,6 +26,12 @@ public class CreativeTabInserter {
     public static void onBuildCreativeTabContents(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() != CreativeModeTabs.FOOD_AND_DRINKS) return;
 
+        // Insert baked apple
+        event.insertAfter(Items.APPLE.getDefaultInstance(),
+                ModFoodItems.BAKED_APPLE.get().getDefaultInstance(),
+                CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+
+        // Insert pies
         ItemStack last = Items.PUMPKIN_PIE.getDefaultInstance();
         for (DeferredItem<? extends Item> deferred : PIE_TAB_ORDER) {
             ItemStack current = deferred.get().getDefaultInstance();

@@ -18,6 +18,9 @@ public class ModFoodItems {
     public static final DeferredItem<Item> APPLE_PIE
             = registerFood("apple_pie", 8, 0.8F);
 
+    public static final DeferredItem<Item> BAKED_APPLE
+            = registerFood("baked_apple", 5, 0.3F, 16);
+
     public static final DeferredItem<Item> BEETROOT_PIE
             = registerFood("beetroot_pie", 7, 0.55F);
 
@@ -45,10 +48,18 @@ public class ModFoodItems {
 
 
     private static DeferredItem<Item> registerFood(String name, int nutrition, float saturation) {
-        return registerFood(name, nutrition, saturation, false, null);
+        return registerFood(name, nutrition, saturation, 64);
+    }
+
+    private static DeferredItem<Item> registerFood(String name, int nutrition, float saturation, int maxStackSize) {
+        return registerFood(name, nutrition, saturation, maxStackSize, false, null);
     }
 
     private static DeferredItem<Item> registerFood(String name, int nutrition, float saturation, boolean alwaysEdible, @Nullable Consumer<LivingEntity> onEaten) {
+        return registerFood(name, nutrition, saturation, 64, alwaysEdible, onEaten);
+    }
+
+    private static DeferredItem<Item> registerFood(String name, int nutrition, float saturation, int maxStackSize, boolean alwaysEdible, @Nullable Consumer<LivingEntity> onEaten) {
         var food = new FoodProperties.Builder()
                 .nutrition(nutrition)
                 .saturationModifier(saturation);
@@ -59,7 +70,7 @@ public class ModFoodItems {
         FoodProperties foodProps = food.build();
 
         if (onEaten == null) {
-            return ITEMS.registerSimpleItem(name, new Item.Properties().food(foodProps));
+            return ITEMS.registerSimpleItem(name, new Item.Properties().stacksTo(maxStackSize).food(foodProps));
         } else {
             return ITEMS.registerItem(name, properties -> new Item(properties) {
                 @Override
@@ -70,7 +81,7 @@ public class ModFoodItems {
                     }
                     return result;
                 }
-            }, new Item.Properties().food(foodProps));
+            }, new Item.Properties().stacksTo(maxStackSize).food(foodProps));
         }
     }
 }

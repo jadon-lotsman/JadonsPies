@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 80,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "minecraft:apple"
+  },
+  "result": {
+    "id": "jadonspies:baked_apple"
+  }
+}
