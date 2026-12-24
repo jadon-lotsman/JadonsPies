@@ -1,4 +1,8 @@
 {
+  "advancements.jadonspies.all_pies.description": "Bake every type of pie, including the pumpkin one",
+  "advancements.jadonspies.all_pies.title": "That's the Way the Pie Crumbles",
+  "advancements.jadonspies.first_pie.description": "Bake your very first pie",
+  "advancements.jadonspies.first_pie.title": "Easy as Pie",
   "item.jadonspies.apple_pie": "Apple Pie",
   "item.jadonspies.baked_apple": "Baked Apple",
   "item.jadonspies.beetroot_pie": "Beetroot Pie",

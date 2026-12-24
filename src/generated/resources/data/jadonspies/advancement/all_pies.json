@@ -1,0 +1,151 @@
+{
+  "parent": "jadonspies:first_pie",
+  "criteria": {
+    "has_apple_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jadonspies:apple_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_beetroot_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jadonspies:beetroot_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_carrot_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jadonspies:carrot_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_chicken_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jadonspies:chicken_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_cocoa_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jadonspies:cocoa_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_honey_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jadonspies:honey_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_mushroom_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jadonspies:mushroom_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_potato_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jadonspies:potato_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_pumpkin_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:pumpkin_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sweet_berry_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jadonspies:sweet_berry_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jadonspies.all_pies.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:wheat"
+    },
+    "title": {
+      "translate": "advancements.jadonspies.all_pies.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_pumpkin_pie"
+    ],
+    [
+      "has_apple_pie"
+    ],
+    [
+      "has_beetroot_pie"
+    ],
+    [
+      "has_carrot_pie"
+    ],
+    [
+      "has_chicken_pie"
+    ],
+    [
+      "has_cocoa_pie"
+    ],
+    [
+      "has_honey_pie"
+    ],
+    [
+      "has_mushroom_pie"
+    ],
+    [
+      "has_potato_pie"
+    ],
+    [
+      "has_sweet_berry_pie"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
