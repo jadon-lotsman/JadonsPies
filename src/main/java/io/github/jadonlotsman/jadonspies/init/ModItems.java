@@ -1,5 +1,6 @@
-package io.github.jadonlotsman.jadonspies;
+package io.github.jadonlotsman.jadonspies.init;
 
+import io.github.jadonlotsman.jadonspies.JadonsPies;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;

@@ -1,5 +1,6 @@
 package io.github.jadonlotsman.jadonspies;
 
+import io.github.jadonlotsman.jadonspies.init.ModItems;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -11,15 +12,15 @@ import java.util.List;
 @EventBusSubscriber(modid = JadonsPies.MODID)
 public class CreativeTabInserter {
     private static final List<DeferredItem<? extends Item>> PIE_TAB_ORDER = List.of(
-            ModFoodItems.POTATO_PIE,
-            ModFoodItems.CARROT_PIE,
-            ModFoodItems.BEETROOT_PIE,
-            ModFoodItems.MUSHROOM_PIE,
-            ModFoodItems.CHICKEN_PIE,
-            ModFoodItems.APPLE_PIE,
-            ModFoodItems.HONEY_PIE,
-            ModFoodItems.SWEET_BERRY_PIE,
-            ModFoodItems.COCOA_PIE
+            ModItems.POTATO_PIE,
+            ModItems.CARROT_PIE,
+            ModItems.BEETROOT_PIE,
+            ModItems.MUSHROOM_PIE,
+            ModItems.CHICKEN_PIE,
+            ModItems.APPLE_PIE,
+            ModItems.HONEY_PIE,
+            ModItems.SWEET_BERRY_PIE,
+            ModItems.COCOA_PIE
     );
 
     @SubscribeEvent
@@ -28,7 +29,7 @@ public class CreativeTabInserter {
 
         // Insert baked apple
         event.insertAfter(Items.APPLE.getDefaultInstance(),
-                ModFoodItems.BAKED_APPLE.get().getDefaultInstance(),
+                ModItems.BAKED_APPLE.get().getDefaultInstance(),
                 CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
         // Insert pies

@@ -1,7 +1,7 @@
 package io.github.jadonlotsman.jadonspies.datagen;
 
 import io.github.jadonlotsman.jadonspies.JadonsPies;
-import io.github.jadonlotsman.jadonspies.ModFoodItems;
+import io.github.jadonlotsman.jadonspies.init.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
@@ -13,27 +13,27 @@ import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModFoodRecipeProvider extends RecipeProvider {
-    public ModFoodRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+public class ModRecipeProvider extends RecipeProvider {
+    public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider);
     }
 
     @Override
     protected void buildRecipes(RecipeOutput output) {
         // APPLE_PIE
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModFoodItems.APPLE_PIE.get(), 1)
-                .requires(ModFoodItems.BAKED_APPLE.get(), 2)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.APPLE_PIE.get(), 1)
+                .requires(ModItems.BAKED_APPLE.get(), 2)
                 .requires(Items.SUGAR)
                 .requires(Items.EGG)
                 .unlockedBy("has_apple", has(Items.APPLE))
-                .unlockedBy("has_baked_apple", has(ModFoodItems.BAKED_APPLE.get()))
+                .unlockedBy("has_baked_apple", has(ModItems.BAKED_APPLE.get()))
                 .save(output);
 
         // BAKED_APPLE — smelting
         SimpleCookingRecipeBuilder.smelting(
                         Ingredient.of(Items.APPLE),
                         RecipeCategory.FOOD,
-                        ModFoodItems.BAKED_APPLE.get(),
+                        ModItems.BAKED_APPLE.get(),
                         0.35f,
                         160
                 )
@@ -44,7 +44,7 @@ public class ModFoodRecipeProvider extends RecipeProvider {
         SimpleCookingRecipeBuilder.smoking(
                         Ingredient.of(Items.APPLE),
                         RecipeCategory.FOOD,
-                        ModFoodItems.BAKED_APPLE.get(),
+                        ModItems.BAKED_APPLE.get(),
                         0.35f,
                         80
                 )
@@ -52,14 +52,14 @@ public class ModFoodRecipeProvider extends RecipeProvider {
                 .save(output, ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, "baked_apple_from_smoking"));
 
         // BEETROOT_PIE
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModFoodItems.BEETROOT_PIE.get(), 1)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BEETROOT_PIE.get(), 1)
                 .requires(Items.BEETROOT, 3)
                 .requires(Items.WHEAT)
                 .unlockedBy("has_beetroot", has(Items.BEETROOT))
                 .save(output);
 
         // CARROT_PIE
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModFoodItems.CARROT_PIE.get(), 1)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.CARROT_PIE.get(), 1)
                 .requires(Items.CARROT)
                 .requires(Items.SUGAR)
                 .requires(Items.WHEAT)
@@ -67,7 +67,7 @@ public class ModFoodRecipeProvider extends RecipeProvider {
                 .save(output);
 
         // CHICKEN_PIE
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModFoodItems.CHICKEN_PIE.get(), 1)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.CHICKEN_PIE.get(), 1)
                 .requires(Items.COOKED_CHICKEN)
                 .requires(CompoundIngredient.of(
                         Ingredient.of(Items.BAKED_POTATO),
@@ -80,7 +80,7 @@ public class ModFoodRecipeProvider extends RecipeProvider {
                 .save(output);
 
         // COCOA_PIE
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModFoodItems.COCOA_PIE.get(), 1)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.COCOA_PIE.get(), 1)
                 .requires(Items.COCOA_BEANS)
                 .requires(Items.SUGAR)
                 .requires(Items.EGG)
@@ -89,14 +89,14 @@ public class ModFoodRecipeProvider extends RecipeProvider {
                 .save(output);
 
         // HONEY_PIE
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModFoodItems.HONEY_PIE.get(), 1)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.HONEY_PIE.get(), 1)
                 .requires(Items.HONEY_BOTTLE, 2)
                 .requires(Items.WHEAT)
                 .unlockedBy("has_honey_bottle", has(Items.HONEY_BOTTLE))
                 .save(output);
 
         // MUSHROOM_PIE
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModFoodItems.MUSHROOM_PIE.get(), 1)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MUSHROOM_PIE.get(), 1)
                 .requires(Ingredient.of(Tags.Items.MUSHROOMS), 2)
                 .requires(Items.SUGAR)
                 .requires(Items.WHEAT)
@@ -104,7 +104,7 @@ public class ModFoodRecipeProvider extends RecipeProvider {
                 .save(output);
 
         // POTATO_PIE
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModFoodItems.POTATO_PIE.get(), 1)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.POTATO_PIE.get(), 1)
                 .requires(Items.BAKED_POTATO)
                 .requires(Items.SUGAR)
                 .requires(Items.WHEAT)
@@ -113,7 +113,7 @@ public class ModFoodRecipeProvider extends RecipeProvider {
                 .save(output);
 
         // SWEET_BERRY_PIE
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModFoodItems.SWEET_BERRY_PIE.get(), 1)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.SWEET_BERRY_PIE.get(), 1)
                 .requires(Items.SWEET_BERRIES)
                 .requires(Items.SUGAR)
                 .requires(Items.WHEAT)

@@ -1,6 +1,7 @@
 package io.github.jadonlotsman.jadonspies;
 
 import com.mojang.logging.LogUtils;
+import io.github.jadonlotsman.jadonspies.init.ModItems;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -13,6 +14,6 @@ public class JadonsPies {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public JadonsPies(IEventBus modEventBus, ModContainer modContainer) {
-        ModFoodItems.ITEMS.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
     }
 }

@@ -1,5 +1,6 @@
-package io.github.jadonlotsman.jadonspies;
+package io.github.jadonlotsman.jadonspies.init;
 
+import io.github.jadonlotsman.jadonspies.JadonsPies;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Items;
