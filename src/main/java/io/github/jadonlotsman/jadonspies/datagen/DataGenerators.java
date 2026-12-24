@@ -23,5 +23,7 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), new ModRecipeProvider(output, lookupProvider));
         //
         generator.addProvider(event.includeClient(), new ModModelProvider(output, existingFileHelper));
+        generator.addProvider(event.includeClient(), new ModLanguageProvider(output, "en_us"));
+        generator.addProvider(event.includeClient(), new ModLanguageProvider(output, "ru_ru"));
     }
 }
