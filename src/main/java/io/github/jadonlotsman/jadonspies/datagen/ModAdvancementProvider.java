@@ -27,6 +27,18 @@ public class ModAdvancementProvider extends AdvancementProvider {
         super(output, registries, existingFileHelper, List.of(new ModAdvancements()));
     }
 
+    public static String advancementKey(String key, String type) {
+        return "advancements." + JadonsPies.MODID + "." + key + "." + type;
+    }
+
+    private static Component title(String key) {
+        return Component.translatable(advancementKey(key, "title"));
+    }
+
+    private static Component description(String key) {
+        return Component.translatable(advancementKey(key, "description"));
+    }
+
     private static final class ModAdvancements implements AdvancementGenerator {
         @Override
         public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver, ExistingFileHelper existingFileHelper) {
@@ -41,8 +53,8 @@ public class ModAdvancementProvider extends AdvancementProvider {
             Advancement.Builder firstPieBuilder = Advancement.Builder.advancement()
                     .display(
                             ModItems.SWEET_BERRY_PIE.get(),
-                            Component.translatable("advancements.jadonspies.first_pie.title"),
-                            Component.translatable("advancements.jadonspies.first_pie.description"),
+                            title("first_pie"),
+                            description("first_pie"),
                             ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/husbandry.png"),
                             AdvancementType.TASK,
                             true,
@@ -70,8 +82,8 @@ public class ModAdvancementProvider extends AdvancementProvider {
                     .parent(firstPie)
                     .display(
                             Items.WHEAT,
-                            Component.translatable("advancements.jadonspies.all_pies.title"),
-                            Component.translatable("advancements.jadonspies.all_pies.description"),
+                            title("all_pies"),
+                            description("all_pies"),
                             null,
                             AdvancementType.GOAL,
                             true,

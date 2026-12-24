@@ -26,10 +26,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.MUSHROOM_PIE, "Mushroom Pie");
             addItem(ModItems.POTATO_PIE, "Potato Pie");
             addItem(ModItems.SWEET_BERRY_PIE, "Sweet Berry Pie");
-            add("advancements.jadonspies.first_pie.title", "Easy as Pie");
-            add("advancements.jadonspies.first_pie.description", "Bake your very first pie");
-            add("advancements.jadonspies.all_pies.title", "That's the Way the Pie Crumbles");
-            add("advancements.jadonspies.all_pies.description", "Bake every type of pie, including the pumpkin one");
+            addAdvancement("first_pie", "Easy as Pie", "Bake your very first pie");
+            addAdvancement("all_pies", "That's the Way the Pie Crumbles", "Bake every type of pie, including the pumpkin one");
         } else if (locale.equals("ru_ru")) {
             addItem(ModItems.APPLE_PIE, "Шарлотка");
             addItem(ModItems.BAKED_APPLE, "Печёное яблоко");
@@ -41,10 +39,13 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.MUSHROOM_PIE, "Пирог с грибами");
             addItem(ModItems.POTATO_PIE, "Картофельный пирог");
             addItem(ModItems.SWEET_BERRY_PIE, "Пирог со сладкими ягодами");
-            add("advancements.jadonspies.first_pie.title", "Это мне?!");
-            add("advancements.jadonspies.first_pie.description", "Приготовьте свой первый пирог");
-            add("advancements.jadonspies.all_pies.title", "Вот такие пироги");
-            add("advancements.jadonspies.all_pies.description", "Испеките все пироги, включая тыквенный");
+            addAdvancement("first_pie", "Это мне?!", "Приготовьте свой первый пирог");
+            addAdvancement("all_pies", "Вот такие пироги", "Испеките все пироги, включая тыквенный");
         }
+    }
+
+    private void addAdvancement(String key, String title, String description) {
+        add(ModAdvancementProvider.advancementKey(key, "title"), title);
+        add(ModAdvancementProvider.advancementKey(key, "description"), description);
     }
 }
