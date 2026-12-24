@@ -3,10 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:carrot"
+      "item": "minecraft:honey_bottle"
     },
     {
-      "item": "minecraft:sugar"
+      "item": "minecraft:honey_bottle"
     },
     {
       "item": "minecraft:wheat"
@@ -14,6 +14,6 @@
   ],
   "result": {
     "count": 1,
-    "id": "jadonspies:carrot_pie"
+    "id": "jadonspies:honey_pie"
   }
 }

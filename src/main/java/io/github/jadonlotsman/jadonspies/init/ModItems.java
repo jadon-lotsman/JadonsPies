@@ -14,7 +14,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import javax.annotation.Nullable;
 import java.util.function.Consumer;
 
-public class ModFoodItems {
+public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(JadonsPies.MODID);
 
     public static final DeferredItem<Item> APPLE_PIE

@@ -8,7 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 
 @EventBusSubscriber(modid = JadonsPies.MODID)
-public class VanillaFoodModifier {
+public class VanillaItemModifier {
     @SubscribeEvent
     public static void onModifyComponents(ModifyDefaultComponentsEvent event) {
         event.modify(Items.PUMPKIN_PIE, builder -> {

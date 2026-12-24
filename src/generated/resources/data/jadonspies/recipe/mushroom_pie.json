@@ -3,20 +3,20 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "jadonspies:baked_apple"
+      "tag": "c:mushrooms"
     },
     {
-      "item": "jadonspies:baked_apple"
+      "tag": "c:mushrooms"
     },
     {
       "item": "minecraft:sugar"
     },
     {
-      "item": "minecraft:egg"
+      "item": "minecraft:wheat"
     }
   ],
   "result": {
     "count": 1,
-    "id": "jadonspies:apple_pie"
+    "id": "jadonspies:mushroom_pie"
   }
 }

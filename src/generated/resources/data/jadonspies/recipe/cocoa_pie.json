@@ -3,13 +3,13 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "c:mushrooms"
-    },
-    {
-      "tag": "c:mushrooms"
+      "item": "minecraft:cocoa_beans"
     },
     {
       "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:egg"
     },
     {
       "item": "minecraft:wheat"
@@ -17,6 +17,6 @@
   ],
   "result": {
     "count": 1,
-    "id": "jadonspies:mushroom_pie"
+    "id": "jadonspies:cocoa_pie"
   }
 }

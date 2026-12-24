@@ -7,6 +7,7 @@
     "item": "minecraft:apple"
   },
   "result": {
+    "count": 1,
     "id": "jadonspies:baked_apple"
   }
 }

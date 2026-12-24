@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:baked_potato"
+      "item": "minecraft:sweet_berries"
     },
     {
       "item": "minecraft:sugar"
@@ -14,6 +14,6 @@
   ],
   "result": {
     "count": 1,
-    "id": "jadonspies:potato_pie"
+    "id": "jadonspies:sweet_berry_pie"
   }
 }
