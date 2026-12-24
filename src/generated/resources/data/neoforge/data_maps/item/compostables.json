@@ -1,0 +1,34 @@
+{
+  "values": {
+    "jadonspies:apple_pie": {
+      "chance": 1.0
+    },
+    "jadonspies:baked_apple": {
+      "chance": 0.85
+    },
+    "jadonspies:beetroot_pie": {
+      "chance": 1.0
+    },
+    "jadonspies:carrot_pie": {
+      "chance": 1.0
+    },
+    "jadonspies:chicken_pie": {
+      "chance": 1.0
+    },
+    "jadonspies:cocoa_pie": {
+      "chance": 1.0
+    },
+    "jadonspies:honey_pie": {
+      "chance": 1.0
+    },
+    "jadonspies:mushroom_pie": {
+      "chance": 1.0
+    },
+    "jadonspies:potato_pie": {
+      "chance": 1.0
+    },
+    "jadonspies:sweet_berry_pie": {
+      "chance": 1.0
+    }
+  }
+}

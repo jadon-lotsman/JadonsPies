@@ -20,9 +20,12 @@ public class DataGenerators {
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
+        // Server providers (recipes & compostables)
         generator.addProvider(event.includeServer(), new ModRecipeProvider(output, lookupProvider));
-        //
+        generator.addProvider(event.includeServer(), new ModDataMapProvider(output, lookupProvider));
+        // Client model provider
         generator.addProvider(event.includeClient(), new ModModelProvider(output, existingFileHelper));
+        // Language providers
         generator.addProvider(event.includeClient(), new ModLanguageProvider(output, "en_us"));
         generator.addProvider(event.includeClient(), new ModLanguageProvider(output, "ru_ru"));
     }
