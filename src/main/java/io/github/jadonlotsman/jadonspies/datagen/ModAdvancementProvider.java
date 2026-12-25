@@ -2,11 +2,15 @@ package io.github.jadonlotsman.jadonspies.datagen;
 
 import io.github.jadonlotsman.jadonspies.JadonsPies;
 import io.github.jadonlotsman.jadonspies.init.ModItems;
+import io.github.jadonlotsman.jadonspies.init.ModTriggers;
+import io.github.jadonlotsman.jadonspies.trigger.HoneyCureTrigger;
+import io.github.jadonlotsman.jadonspies.trigger.PiesPerDayTrigger;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.critereon.RecipeCraftedTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -19,6 +23,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
@@ -39,22 +44,27 @@ public class ModAdvancementProvider extends AdvancementProvider {
         return Component.translatable(advancementKey(key, "description"));
     }
 
+    public static String FIRST_PIE = "first_pie";
+    public static String BAKERS_DOZEN = "bakers_dozen";
+    public static String HONEY_CURE = "honey_cure";
+    public static String ALL_PIES = "all_pies";
+
     private static final class ModAdvancements implements AdvancementGenerator {
         @Override
         public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver, ExistingFileHelper existingFileHelper) {
-            List<Item> allPies = new ArrayList<>();
-            allPies.add(Items.PUMPKIN_PIE);
+            List<Item> reqPies = new ArrayList<>();
+            reqPies.add(Items.PUMPKIN_PIE);
 
             ModItems.ITEMS.getEntries().stream()
                     .filter(holder -> !holder.getId().equals(ModItems.BAKED_APPLE.getId()))
-                    .forEach(holder -> allPies.add(holder.get()));
+                    .forEach(holder -> reqPies.add(holder.get()));
 
             // First Pie
-            Advancement.Builder firstPieBuilder = Advancement.Builder.advancement()
+            Advancement.Builder breakingBreadBuilder = Advancement.Builder.advancement()
                     .display(
-                            ModItems.SWEET_BERRY_PIE.get(),
-                            title("first_pie"),
-                            description("first_pie"),
+                            ModItems.CHICKEN_PIE.get(),
+                            title(FIRST_PIE),
+                            description(FIRST_PIE),
                             ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/husbandry.png"),
                             AdvancementType.TASK,
                             true,
@@ -63,27 +73,83 @@ public class ModAdvancementProvider extends AdvancementProvider {
                     )
                     .requirements(AdvancementRequirements.Strategy.OR);
 
-            for (Item pie : allPies) {
+            for (Item pie : reqPies) {
                 String pieName = BuiltInRegistries.ITEM.getKey(pie).getPath();
-                firstPieBuilder.addCriterion(
+                breakingBreadBuilder.addCriterion(
                         "has_" + pieName,
                         InventoryChangeTrigger.TriggerInstance.hasItems(pie)
                 );
             }
 
-            AdvancementHolder firstPie = firstPieBuilder.save(
+            AdvancementHolder root = breakingBreadBuilder.save(
                     saver,
-                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, "first_pie"),
+                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, FIRST_PIE),
                     existingFileHelper
             );
 
+
+            // Bakers Dozen
+            Advancement.Builder bakersDozenBuilder = Advancement.Builder.advancement()
+                    .parent(root)
+                    .display(
+                            ModItems.BEETROOT_PIE.get(),
+                            title(BAKERS_DOZEN),
+                            description(BAKERS_DOZEN),
+                            null,
+                            AdvancementType.TASK,
+                            true,
+                            true,
+                            true
+                    )
+                    .requirements(AdvancementRequirements.Strategy.AND)
+                    .addCriterion(
+                            "enough_pies_per_day",
+                            ModTriggers.PIES_PER_DAY_TRIGGER.get().createCriterion(
+                                    new PiesPerDayTrigger.TriggerInstance(Optional.empty(), 13)
+                            )
+                    );
+
+            bakersDozenBuilder.save(
+                    saver,
+                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, BAKERS_DOZEN),
+                    existingFileHelper
+            );
+
+
+            // Honey Cure
+            Advancement.Builder honeyCureBuilder = Advancement.Builder.advancement()
+                    .parent(root)
+                    .display(
+                            ModItems.HONEY_PIE.get(),
+                            title(HONEY_CURE),
+                            description(HONEY_CURE),
+                            null,
+                            AdvancementType.TASK,
+                            true,
+                            true,
+                            false
+                    )
+                    .requirements(AdvancementRequirements.Strategy.AND)
+                    .addCriterion(
+                            "cured_poison",
+                            ModTriggers.HONEY_CURE.get().createCriterion(
+                                    new HoneyCureTrigger.TriggerInstance())
+                    );
+
+            honeyCureBuilder.save(
+                    saver,
+                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, HONEY_CURE),
+                    existingFileHelper
+            );
+
+
             // All Pies
             Advancement.Builder allPiesBuilder = Advancement.Builder.advancement()
-                    .parent(firstPie)
+                    .parent(root)
                     .display(
                             Items.WHEAT,
-                            title("all_pies"),
-                            description("all_pies"),
+                            title(ALL_PIES),
+                            description(ALL_PIES),
                             null,
                             AdvancementType.GOAL,
                             true,
@@ -92,17 +158,21 @@ public class ModAdvancementProvider extends AdvancementProvider {
                     )
                     .requirements(AdvancementRequirements.Strategy.AND);
 
-            for (Item pie : allPies) {
+            for (Item pie : reqPies) {
                 String pieName = BuiltInRegistries.ITEM.getKey(pie).getPath();
+                ResourceLocation recipeId = ResourceLocation.fromNamespaceAndPath(
+                        BuiltInRegistries.ITEM.getKey(pie).getNamespace(),
+                        pieName
+                );
                 allPiesBuilder.addCriterion(
-                        "has_" + pieName,
-                        InventoryChangeTrigger.TriggerInstance.hasItems(pie)
+                        "craft_" + pieName,
+                        RecipeCraftedTrigger.TriggerInstance.craftedItem(recipeId)
                 );
             }
 
             allPiesBuilder.save(
                     saver,
-                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, "all_pies"),
+                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, ALL_PIES),
                     existingFileHelper
             );
         }

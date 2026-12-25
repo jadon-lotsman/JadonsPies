@@ -1,6 +1,7 @@
 package io.github.jadonlotsman.jadonspies.init;
 
 import io.github.jadonlotsman.jadonspies.JadonsPies;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,6 +41,9 @@ public class ModItems {
             = registerFood("honey_pie", 7, 0.65F, true,
             livingEntity ->
             {
+                boolean hadPoison = livingEntity.hasEffect(MobEffects.POISON);
+                if (hadPoison && livingEntity instanceof ServerPlayer sp) ModTriggers.HONEY_CURE.get().trigger(sp);
+
                 livingEntity.removeEffectsCuredBy(EffectCures.HONEY);
                 livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100));
             });

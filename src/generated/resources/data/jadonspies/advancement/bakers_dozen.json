@@ -1,0 +1,27 @@
+{
+  "parent": "jadonspies:first_pie",
+  "criteria": {
+    "enough_pies_per_day": {
+      "trigger": "jadonspies:bakers_dozen"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jadonspies.bakers_dozen.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "jadonspies:beetroot_pie"
+    },
+    "title": {
+      "translate": "advancements.jadonspies.bakers_dozen.title"
+    }
+  },
+  "requirements": [
+    [
+      "enough_pies_per_day"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

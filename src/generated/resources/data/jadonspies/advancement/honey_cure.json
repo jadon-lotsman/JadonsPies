@@ -1,0 +1,26 @@
+{
+  "parent": "jadonspies:first_pie",
+  "criteria": {
+    "cured_poison": {
+      "trigger": "jadonspies:honey_cure"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jadonspies.honey_cure.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "jadonspies:honey_pie"
+    },
+    "title": {
+      "translate": "advancements.jadonspies.honey_cure.title"
+    }
+  },
+  "requirements": [
+    [
+      "cured_poison"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

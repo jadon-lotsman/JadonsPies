@@ -1,105 +1,65 @@
 {
   "parent": "jadonspies:first_pie",
   "criteria": {
-    "has_apple_pie": {
+    "craft_apple_pie": {
       "conditions": {
-        "items": [
-          {
-            "items": "jadonspies:apple_pie"
-          }
-        ]
+        "recipe_id": "jadonspies:apple_pie"
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:recipe_crafted"
     },
-    "has_beetroot_pie": {
+    "craft_beetroot_pie": {
       "conditions": {
-        "items": [
-          {
-            "items": "jadonspies:beetroot_pie"
-          }
-        ]
+        "recipe_id": "jadonspies:beetroot_pie"
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:recipe_crafted"
     },
-    "has_carrot_pie": {
+    "craft_carrot_pie": {
       "conditions": {
-        "items": [
-          {
-            "items": "jadonspies:carrot_pie"
-          }
-        ]
+        "recipe_id": "jadonspies:carrot_pie"
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:recipe_crafted"
     },
-    "has_chicken_pie": {
+    "craft_chicken_pie": {
       "conditions": {
-        "items": [
-          {
-            "items": "jadonspies:chicken_pie"
-          }
-        ]
+        "recipe_id": "jadonspies:chicken_pie"
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:recipe_crafted"
     },
-    "has_cocoa_pie": {
+    "craft_cocoa_pie": {
       "conditions": {
-        "items": [
-          {
-            "items": "jadonspies:cocoa_pie"
-          }
-        ]
+        "recipe_id": "jadonspies:cocoa_pie"
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:recipe_crafted"
     },
-    "has_honey_pie": {
+    "craft_honey_pie": {
       "conditions": {
-        "items": [
-          {
-            "items": "jadonspies:honey_pie"
-          }
-        ]
+        "recipe_id": "jadonspies:honey_pie"
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:recipe_crafted"
     },
-    "has_mushroom_pie": {
+    "craft_mushroom_pie": {
       "conditions": {
-        "items": [
-          {
-            "items": "jadonspies:mushroom_pie"
-          }
-        ]
+        "recipe_id": "jadonspies:mushroom_pie"
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:recipe_crafted"
     },
-    "has_potato_pie": {
+    "craft_potato_pie": {
       "conditions": {
-        "items": [
-          {
-            "items": "jadonspies:potato_pie"
-          }
-        ]
+        "recipe_id": "jadonspies:potato_pie"
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:recipe_crafted"
     },
-    "has_pumpkin_pie": {
+    "craft_pumpkin_pie": {
       "conditions": {
-        "items": [
-          {
-            "items": "minecraft:pumpkin_pie"
-          }
-        ]
+        "recipe_id": "minecraft:pumpkin_pie"
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:recipe_crafted"
     },
-    "has_sweet_berry_pie": {
+    "craft_sweet_berry_pie": {
       "conditions": {
-        "items": [
-          {
-            "items": "jadonspies:sweet_berry_pie"
-          }
-        ]
+        "recipe_id": "jadonspies:sweet_berry_pie"
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:recipe_crafted"
     }
   },
   "display": {
@@ -117,34 +77,34 @@
   },
   "requirements": [
     [
-      "has_pumpkin_pie"
+      "craft_pumpkin_pie"
     ],
     [
-      "has_apple_pie"
+      "craft_apple_pie"
     ],
     [
-      "has_beetroot_pie"
+      "craft_beetroot_pie"
     ],
     [
-      "has_carrot_pie"
+      "craft_carrot_pie"
     ],
     [
-      "has_chicken_pie"
+      "craft_chicken_pie"
     ],
     [
-      "has_cocoa_pie"
+      "craft_cocoa_pie"
     ],
     [
-      "has_honey_pie"
+      "craft_honey_pie"
     ],
     [
-      "has_mushroom_pie"
+      "craft_mushroom_pie"
     ],
     [
-      "has_potato_pie"
+      "craft_potato_pie"
     ],
     [
-      "has_sweet_berry_pie"
+      "craft_sweet_berry_pie"
     ]
   ],
   "sends_telemetry_event": true
