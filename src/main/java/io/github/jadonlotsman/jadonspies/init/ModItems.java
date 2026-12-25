@@ -14,31 +14,34 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(JadonsPies.MODID);
+    public static final List<DeferredItem<Item>> PIES = new ArrayList<>();
 
     public static final DeferredItem<Item> APPLE_PIE
-            = registerFood("apple_pie", 10, 0.6F);
+            = registerPie("apple_pie", 10, 0.6F);
 
     public static final DeferredItem<Item> BAKED_APPLE
             = registerFood("baked_apple", 5, 0.35F, 16);
 
     public static final DeferredItem<Item> BEETROOT_PIE
-            = registerFood("beetroot_pie", 6, 0.55F);
+            = registerPie("beetroot_pie", 6, 0.55F);
 
     public static final DeferredItem<Item> CARROT_PIE
-            = registerFood("carrot_pie", 8, 0.48F);
+            = registerPie("carrot_pie", 8, 0.48F);
 
     public static final DeferredItem<Item> CHICKEN_PIE
-            = registerFood("chicken_pie", 10, 0.65F);
+            = registerPie("chicken_pie", 10, 0.65F);
 
     public static final DeferredItem<Item> COCOA_PIE
-            = registerFood("cocoa_pie", 8, 0.7F);
+            = registerPie("cocoa_pie", 8, 0.7F);
 
     public static final DeferredItem<Item> HONEY_PIE
-            = registerFood("honey_pie", 7, 0.65F, true,
+            = registerPie("honey_pie", 7, 0.65F, true,
             livingEntity ->
             {
                 boolean hadPoison = livingEntity.hasEffect(MobEffects.POISON);
@@ -49,13 +52,26 @@ public class ModItems {
             });
 
     public static final DeferredItem<Item> MUSHROOM_PIE
-            = registerFood("mushroom_pie", 6, 0.55F);
+            = registerPie("mushroom_pie", 6, 0.55F);
 
     public static final DeferredItem<Item> POTATO_PIE
-            = registerFood("potato_pie", 7, 0.6F);
+            = registerPie("potato_pie", 7, 0.6F);
 
     public static final DeferredItem<Item> SWEET_BERRY_PIE
-            = registerFood("sweet_berry_pie", 6, 0.55F);
+            = registerPie("sweet_berry_pie", 6, 0.55F);
+
+
+    private static DeferredItem<Item> registerPie(String name, int nutrition, float saturation) {
+        DeferredItem<Item> item = registerFood(name, nutrition, saturation);
+        PIES.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerPie(String name, int nutrition, float saturation, boolean alwaysEdible, @Nullable Consumer<LivingEntity> onEaten) {
+        DeferredItem<Item> item = registerFood(name, nutrition, saturation, alwaysEdible, onEaten);
+        PIES.add(item);
+        return item;
+    }
 
 
     private static DeferredItem<Item> registerFood(String name, int nutrition, float saturation) {

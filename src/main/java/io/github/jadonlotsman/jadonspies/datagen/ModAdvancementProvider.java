@@ -53,11 +53,8 @@ public class ModAdvancementProvider extends AdvancementProvider {
         @Override
         public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver, ExistingFileHelper existingFileHelper) {
             List<Item> reqPies = new ArrayList<>();
+            ModItems.PIES.forEach(pie -> reqPies.add(pie.get()));
             reqPies.add(Items.PUMPKIN_PIE);
-
-            ModItems.ITEMS.getEntries().stream()
-                    .filter(holder -> !holder.getId().equals(ModItems.BAKED_APPLE.getId()))
-                    .forEach(holder -> reqPies.add(holder.get()));
 
             // First Pie
             Advancement.Builder breakingBreadBuilder = Advancement.Builder.advancement()

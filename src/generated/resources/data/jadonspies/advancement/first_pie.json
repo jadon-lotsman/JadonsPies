@@ -116,7 +116,6 @@
   },
   "requirements": [
     [
-      "has_pumpkin_pie",
       "has_apple_pie",
       "has_beetroot_pie",
       "has_carrot_pie",
@@ -125,7 +124,8 @@
       "has_honey_pie",
       "has_mushroom_pie",
       "has_potato_pie",
-      "has_sweet_berry_pie"
+      "has_sweet_berry_pie",
+      "has_pumpkin_pie"
     ]
   ],
   "sends_telemetry_event": true

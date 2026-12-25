@@ -77,9 +77,6 @@
   },
   "requirements": [
     [
-      "craft_pumpkin_pie"
-    ],
-    [
       "craft_apple_pie"
     ],
     [
@@ -105,6 +102,9 @@
     ],
     [
       "craft_sweet_berry_pie"
+    ],
+    [
+      "craft_pumpkin_pie"
     ]
   ],
   "sends_telemetry_event": true
