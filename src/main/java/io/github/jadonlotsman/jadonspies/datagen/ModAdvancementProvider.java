@@ -4,7 +4,7 @@ import io.github.jadonlotsman.jadonspies.JadonsPies;
 import io.github.jadonlotsman.jadonspies.init.ModItems;
 import io.github.jadonlotsman.jadonspies.init.ModTriggers;
 import io.github.jadonlotsman.jadonspies.trigger.HoneyCureTrigger;
-import io.github.jadonlotsman.jadonspies.trigger.PiesPerDayTrigger;
+import io.github.jadonlotsman.jadonspies.trigger.PieChainDurationTrigger;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
@@ -45,7 +45,7 @@ public class ModAdvancementProvider extends AdvancementProvider {
     }
 
     public static String FIRST_PIE = "first_pie";
-    public static String BAKERS_DOZEN = "bakers_dozen";
+    public static String PIE_PER_MINUTE = "pie_per_minute";
     public static String HONEY_CURE = "honey_cure";
     public static String ALL_PIES = "all_pies";
 
@@ -62,7 +62,7 @@ public class ModAdvancementProvider extends AdvancementProvider {
             // First Pie
             Advancement.Builder breakingBreadBuilder = Advancement.Builder.advancement()
                     .display(
-                            ModItems.CHICKEN_PIE.get(),
+                            ModItems.SWEET_BERRY_PIE.get(),
                             title(FIRST_PIE),
                             description(FIRST_PIE),
                             ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/husbandry.png"),
@@ -88,30 +88,30 @@ public class ModAdvancementProvider extends AdvancementProvider {
             );
 
 
-            // Bakers Dozen
+            // Pie per Minute
             Advancement.Builder bakersDozenBuilder = Advancement.Builder.advancement()
                     .parent(root)
                     .display(
                             ModItems.BEETROOT_PIE.get(),
-                            title(BAKERS_DOZEN),
-                            description(BAKERS_DOZEN),
+                            title(PIE_PER_MINUTE),
+                            description(PIE_PER_MINUTE),
                             null,
-                            AdvancementType.TASK,
+                            AdvancementType.CHALLENGE,
                             true,
                             true,
-                            true
+                            false
                     )
                     .requirements(AdvancementRequirements.Strategy.AND)
                     .addCriterion(
-                            "enough_pies_per_day",
-                            ModTriggers.PIES_PER_DAY_TRIGGER.get().createCriterion(
-                                    new PiesPerDayTrigger.TriggerInstance(Optional.empty(), 13)
+                            "baked_continuously",
+                            ModTriggers.PIE_CHAIN_DURATION.get().createCriterion(
+                                    new PieChainDurationTrigger.TriggerInstance(Optional.empty(), 12000)
                             )
                     );
 
             bakersDozenBuilder.save(
                     saver,
-                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, BAKERS_DOZEN),
+                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, PIE_PER_MINUTE),
                     existingFileHelper
             );
 

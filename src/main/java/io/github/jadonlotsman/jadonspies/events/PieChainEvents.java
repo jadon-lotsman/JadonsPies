@@ -1,11 +1,10 @@
-package io.github.jadonlotsman.jadonspies.handler;
+package io.github.jadonlotsman.jadonspies.events;
 
 import io.github.jadonlotsman.jadonspies.JadonsPies;
-import io.github.jadonlotsman.jadonspies.attachment.PiesPerDayCounter;
+import io.github.jadonlotsman.jadonspies.attachment.PieChainState;
 import io.github.jadonlotsman.jadonspies.init.ModAttachments;
 import io.github.jadonlotsman.jadonspies.init.ModItems;
 import io.github.jadonlotsman.jadonspies.init.ModTriggers;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -18,28 +17,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 @EventBusSubscriber(modid = JadonsPies.MODID)
-public class PiesPerDayHandler {
+public class PieChainEvents {
+    private static final int GAP_TICKS = 2 * 60 * 20;
 
     @SubscribeEvent
     public static void onCraft(PlayerEvent.ItemCraftedEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!isPie(event.getCrafting())) return;
 
-        ItemStack crafted = event.getCrafting();
-        if (!isPie(crafted)) return;
+        long now = player.level().getGameTime();
+        PieChainState state = player.getData(ModAttachments.PIE_CHAIN);
 
-        ServerLevel level = player.serverLevel();
-        long currentDay = level.getDayTime() / 24000L;
+        boolean broken = !state.hasChain() || now - state.lastPieTime > GAP_TICKS;
+        long chainStart = broken ? now : state.chainStart;
 
-        PiesPerDayCounter counter = player.getData(ModAttachments.PIE_DAY_COUNTER);
-        if (counter.dayNumber != currentDay) {
-            counter.dayNumber = currentDay;
-            counter.count = 0;
-        }
+        player.setData(ModAttachments.PIE_CHAIN, new PieChainState(chainStart, now));
 
-        counter.count++;
-
-        player.setData(ModAttachments.PIE_DAY_COUNTER, counter);
-        ModTriggers.PIES_PER_DAY_TRIGGER.get().trigger(player, counter.count);
+        ModTriggers.PIE_CHAIN_DURATION.get().trigger(player, now - chainStart);
     }
 
     private static boolean isPie(ItemStack stack) {
