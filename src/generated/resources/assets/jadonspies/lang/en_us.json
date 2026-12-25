@@ -16,5 +16,7 @@
   "item.jadonspies.honey_pie": "Honey Pie",
   "item.jadonspies.mushroom_pie": "Mushroom Pie",
   "item.jadonspies.potato_pie": "Potato Pie",
-  "item.jadonspies.sweet_berry_pie": "Sweet Berry Pie"
+  "item.jadonspies.sweet_berry_pie": "Sweet Berry Pie",
+  "stat.jadonspies.pies_baked": "Pies Baked",
+  "stat.jadonspies.pies_eaten": "Pies Eaten"
 }

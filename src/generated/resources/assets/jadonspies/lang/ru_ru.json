@@ -16,5 +16,7 @@
   "item.jadonspies.honey_pie": "Медовик",
   "item.jadonspies.mushroom_pie": "Пирог с грибами",
   "item.jadonspies.potato_pie": "Картофельный пирог",
-  "item.jadonspies.sweet_berry_pie": "Пирог со сладкими ягодами"
+  "item.jadonspies.sweet_berry_pie": "Пирог со сладкими ягодами",
+  "stat.jadonspies.pies_baked": "Пирогов испечено",
+  "stat.jadonspies.pies_eaten": "Пирогов съедено"
 }

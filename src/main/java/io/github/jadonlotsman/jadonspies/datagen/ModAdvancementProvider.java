@@ -32,16 +32,16 @@ public class ModAdvancementProvider extends AdvancementProvider {
         super(output, registries, existingFileHelper, List.of(new ModAdvancements()));
     }
 
-    public static String advancementKey(String key, String type) {
+    public static String advancementPath(String key, String type) {
         return "advancements." + JadonsPies.MODID + "." + key + "." + type;
     }
 
     private static Component title(String key) {
-        return Component.translatable(advancementKey(key, "title"));
+        return Component.translatable(advancementPath(key, "title"));
     }
 
     private static Component description(String key) {
-        return Component.translatable(advancementKey(key, "description"));
+        return Component.translatable(advancementPath(key, "description"));
     }
 
     public static String FIRST_PIE = "first_pie";
