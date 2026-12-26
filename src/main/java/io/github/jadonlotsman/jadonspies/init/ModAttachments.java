@@ -14,7 +14,7 @@ public class ModAttachments {
 
     public static final Supplier<AttachmentType<PieChainState>> PIE_CHAIN =
             ATTACHMENTS.register("pie_chain", () ->
-                    AttachmentType.builder(PieChainState::new)
+                    AttachmentType.builder(() -> PieChainState.EMPTY)
                             .serialize(PieChainState.CODEC)
                             .copyOnDeath()
                             .build()
