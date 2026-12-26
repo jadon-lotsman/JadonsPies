@@ -1,5 +1,5 @@
 {
-  "parent": "jadonspies:first_pie",
+  "parent": "jadonspies:pie_beginnings",
   "criteria": {
     "cured_poison": {
       "trigger": "jadonspies:honey_cure"
@@ -11,7 +11,7 @@
     },
     "icon": {
       "count": 1,
-      "id": "jadonspies:honey_pie"
+      "id": "minecraft:honey_bottle"
     },
     "title": {
       "translate": "advancements.jadonspies.honey_cure.title"

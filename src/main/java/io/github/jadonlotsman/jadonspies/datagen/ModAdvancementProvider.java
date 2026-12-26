@@ -5,6 +5,7 @@ import io.github.jadonlotsman.jadonspies.init.ModItems;
 import io.github.jadonlotsman.jadonspies.init.ModTriggers;
 import io.github.jadonlotsman.jadonspies.trigger.HoneyCureTrigger;
 import io.github.jadonlotsman.jadonspies.trigger.PieChainDurationTrigger;
+import io.github.jadonlotsman.jadonspies.trigger.PiesThresholdTrigger;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
@@ -44,10 +45,11 @@ public class ModAdvancementProvider extends AdvancementProvider {
         return Component.translatable(advancementPath(key, "description"));
     }
 
-    public static String FIRST_PIE = "first_pie";
-    public static String PIE_PER_MINUTE = "pie_per_minute";
-    public static String HONEY_CURE = "honey_cure";
-    public static String ALL_PIES = "all_pies";
+    public static final String PIE_BEGINNINGS = "pie_beginnings";
+    public static final String BAKE_UNTIL_DONE = "bake_until_done";
+    public static final String HONEY_CURE = "honey_cure";
+    public static final String BAD_FOR_BEES = "bad_for_bees";
+    public static final String ALL_PIES = "all_pies";
 
     private static final class ModAdvancements implements AdvancementGenerator {
         @Override
@@ -56,12 +58,12 @@ public class ModAdvancementProvider extends AdvancementProvider {
             ModItems.PIES.forEach(pie -> reqPies.add(pie.get()));
             reqPies.add(Items.PUMPKIN_PIE);
 
-            // First Pie
+            // Pie Beginnings
             Advancement.Builder breakingBreadBuilder = Advancement.Builder.advancement()
                     .display(
                             ModItems.SWEET_BERRY_PIE.get(),
-                            title(FIRST_PIE),
-                            description(FIRST_PIE),
+                            title(PIE_BEGINNINGS),
+                            description(PIE_BEGINNINGS),
                             ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/husbandry.png"),
                             AdvancementType.TASK,
                             true,
@@ -80,18 +82,18 @@ public class ModAdvancementProvider extends AdvancementProvider {
 
             AdvancementHolder root = breakingBreadBuilder.save(
                     saver,
-                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, FIRST_PIE),
+                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, PIE_BEGINNINGS),
                     existingFileHelper
             );
 
 
-            // Pie per Minute
-            Advancement.Builder bakersDozenBuilder = Advancement.Builder.advancement()
+            // Bake Until Done
+            Advancement.Builder bakeUntilDoneBuilder = Advancement.Builder.advancement()
                     .parent(root)
                     .display(
                             ModItems.BEETROOT_PIE.get(),
-                            title(PIE_PER_MINUTE),
-                            description(PIE_PER_MINUTE),
+                            title(BAKE_UNTIL_DONE),
+                            description(BAKE_UNTIL_DONE),
                             null,
                             AdvancementType.CHALLENGE,
                             true,
@@ -100,15 +102,15 @@ public class ModAdvancementProvider extends AdvancementProvider {
                     )
                     .requirements(AdvancementRequirements.Strategy.AND)
                     .addCriterion(
-                            "baked_continuously",
+                            "baked_pies_continuously",
                             ModTriggers.PIE_CHAIN_DURATION.get().createCriterion(
                                     new PieChainDurationTrigger.TriggerInstance(Optional.empty(), 12000)
                             )
                     );
 
-            bakersDozenBuilder.save(
+            bakeUntilDoneBuilder.save(
                     saver,
-                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, PIE_PER_MINUTE),
+                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, BAKE_UNTIL_DONE),
                     existingFileHelper
             );
 
@@ -117,7 +119,7 @@ public class ModAdvancementProvider extends AdvancementProvider {
             Advancement.Builder honeyCureBuilder = Advancement.Builder.advancement()
                     .parent(root)
                     .display(
-                            ModItems.HONEY_PIE.get(),
+                            Items.HONEY_BOTTLE,
                             title(HONEY_CURE),
                             description(HONEY_CURE),
                             null,
@@ -136,6 +138,33 @@ public class ModAdvancementProvider extends AdvancementProvider {
             honeyCureBuilder.save(
                     saver,
                     ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, HONEY_CURE),
+                    existingFileHelper
+            );
+
+
+            // Bad for bees
+            Advancement.Builder honeyBakingBuilder = Advancement.Builder.advancement()
+                    .parent(root)
+                    .display(
+                            ModItems.HONEY_PIE.get(),
+                            title(BAD_FOR_BEES),
+                            description(BAD_FOR_BEES),
+                            null,
+                            AdvancementType.TASK,
+                            true,
+                            true,
+                            false
+                    )
+                    .requirements(AdvancementRequirements.Strategy.AND)
+                    .addCriterion(
+                            "baked_honey_pie_threshold",
+                            ModTriggers.HONEY_PIES_THRESHOLD_BAKED.get().createCriterion(
+                                    new PiesThresholdTrigger.TriggerInstance())
+                    );
+
+            honeyBakingBuilder.save(
+                    saver,
+                    ResourceLocation.fromNamespaceAndPath(JadonsPies.MODID, BAD_FOR_BEES),
                     existingFileHelper
             );
 

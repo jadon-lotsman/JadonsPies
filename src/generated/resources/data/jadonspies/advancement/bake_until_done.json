@@ -1,7 +1,7 @@
 {
-  "parent": "jadonspies:first_pie",
+  "parent": "jadonspies:pie_beginnings",
   "criteria": {
-    "baked_continuously": {
+    "baked_pies_continuously": {
       "conditions": {
         "duration": 12000
       },
@@ -10,7 +10,7 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.jadonspies.pie_per_minute.description"
+      "translate": "advancements.jadonspies.bake_until_done.description"
     },
     "frame": "challenge",
     "icon": {
@@ -18,12 +18,12 @@
       "id": "jadonspies:beetroot_pie"
     },
     "title": {
-      "translate": "advancements.jadonspies.pie_per_minute.title"
+      "translate": "advancements.jadonspies.bake_until_done.title"
     }
   },
   "requirements": [
     [
-      "baked_continuously"
+      "baked_pies_continuously"
     ]
   ],
   "sends_telemetry_event": true

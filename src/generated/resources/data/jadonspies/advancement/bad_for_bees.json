@@ -1,0 +1,26 @@
+{
+  "parent": "jadonspies:pie_beginnings",
+  "criteria": {
+    "baked_honey_pie_threshold": {
+      "trigger": "jadonspies:honey_pie_threshold_baked"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jadonspies.bad_for_bees.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "jadonspies:honey_pie"
+    },
+    "title": {
+      "translate": "advancements.jadonspies.bad_for_bees.title"
+    }
+  },
+  "requirements": [
+    [
+      "baked_honey_pie_threshold"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "jadonspies:first_pie",
+  "parent": "jadonspies:pie_beginnings",
   "criteria": {
     "craft_apple_pie": {
       "conditions": {

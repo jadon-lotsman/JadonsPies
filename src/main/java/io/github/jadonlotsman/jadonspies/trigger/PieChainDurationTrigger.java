@@ -19,7 +19,7 @@ public class PieChainDurationTrigger extends SimpleCriterionTrigger<PieChainDura
         this.trigger(player, instance -> instance.matches(chainDuration));
     }
 
-    public static record TriggerInstance(Optional<ContextAwarePredicate> player, int duration)
+    public record TriggerInstance(Optional<ContextAwarePredicate> player, int duration)
             implements SimpleCriterionTrigger.SimpleInstance {
 
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(inst -> inst.group(
@@ -30,7 +30,6 @@ public class PieChainDurationTrigger extends SimpleCriterionTrigger<PieChainDura
         ).apply(inst, TriggerInstance::new));
 
         public boolean matches(long actual) {
-            System.out.println(actual + " <? " + duration);
             return actual >= duration;
         }
     }

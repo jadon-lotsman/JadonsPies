@@ -104,14 +104,14 @@
   "display": {
     "background": "minecraft:textures/gui/advancements/backgrounds/husbandry.png",
     "description": {
-      "translate": "advancements.jadonspies.first_pie.description"
+      "translate": "advancements.jadonspies.pie_beginnings.description"
     },
     "icon": {
       "count": 1,
       "id": "jadonspies:sweet_berry_pie"
     },
     "title": {
-      "translate": "advancements.jadonspies.first_pie.title"
+      "translate": "advancements.jadonspies.pie_beginnings.title"
     }
   },
   "requirements": [
