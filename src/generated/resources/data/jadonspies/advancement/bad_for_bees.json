@@ -7,7 +7,10 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.jadonspies.bad_for_bees.description"
+      "translate": "advancements.jadonspies.bad_for_bees.description",
+      "with": [
+        15
+      ]
     },
     "icon": {
       "count": 1,

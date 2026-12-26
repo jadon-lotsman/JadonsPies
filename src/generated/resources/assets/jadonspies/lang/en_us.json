@@ -1,7 +1,7 @@
 {
   "advancements.jadonspies.all_pies.description": "Bake every type of pie, including pumpkin pie",
   "advancements.jadonspies.all_pies.title": "Way the Pie Crumbles",
-  "advancements.jadonspies.bad_for_bees.description": "Bake 15 Honey Pies. The bees are not amused",
+  "advancements.jadonspies.bad_for_bees.description": "Bake %d Honey Pies. The bees are not amused",
   "advancements.jadonspies.bad_for_bees.title": "Sweet for Me, Bad for Bees",
   "advancements.jadonspies.bake_until_done.description": "Bake pies without a break longer than 2 minutes until you earn the advancement",
   "advancements.jadonspies.bake_until_done.title": "Bake Until Done",

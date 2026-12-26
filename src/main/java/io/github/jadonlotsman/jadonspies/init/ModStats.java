@@ -31,8 +31,4 @@ public class ModStats {
             Stats.CUSTOM.get(PIES_EATEN, StatFormatter.DEFAULT);
         });
     }
-
-    public static String statPath(String key) {
-        return "stat." + JadonsPies.MODID + "." + key;
-    }
 }

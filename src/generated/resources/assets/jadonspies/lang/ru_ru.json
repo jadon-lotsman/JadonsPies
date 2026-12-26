@@ -1,7 +1,7 @@
 {
   "advancements.jadonspies.all_pies.description": "Испеките все виды пирогов, включая тыквенный",
   "advancements.jadonspies.all_pies.title": "Вот такие пироги",
-  "advancements.jadonspies.bad_for_bees.description": "Испеките 15 медовиков. Пчёлы не в восторге",
+  "advancements.jadonspies.bad_for_bees.description": "Испеките %d медовиков. Пчёлы не в восторге",
   "advancements.jadonspies.bad_for_bees.title": "Но мне же было вкусно...",
   "advancements.jadonspies.bake_until_done.description": "Пеките пироги, не прерываясь дольше чем на 2 минуты, пока не получите достижение",
   "advancements.jadonspies.bake_until_done.title": "Держать до готовности",

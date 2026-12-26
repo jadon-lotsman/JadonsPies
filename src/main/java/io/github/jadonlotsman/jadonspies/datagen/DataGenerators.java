@@ -1,6 +1,7 @@
 package io.github.jadonlotsman.jadonspies.datagen;
 
 import io.github.jadonlotsman.jadonspies.JadonsPies;
+import io.github.jadonlotsman.jadonspies.datagen.lang.ModLanguageProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;

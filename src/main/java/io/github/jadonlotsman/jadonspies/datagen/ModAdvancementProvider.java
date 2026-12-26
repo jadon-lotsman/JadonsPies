@@ -1,6 +1,8 @@
 package io.github.jadonlotsman.jadonspies.datagen;
 
 import io.github.jadonlotsman.jadonspies.JadonsPies;
+import io.github.jadonlotsman.jadonspies.datagen.lang.ModTranslationKeys;
+import io.github.jadonlotsman.jadonspies.events.PiesThresholdEvents;
 import io.github.jadonlotsman.jadonspies.init.ModItems;
 import io.github.jadonlotsman.jadonspies.init.ModTriggers;
 import io.github.jadonlotsman.jadonspies.trigger.HoneyCureTrigger;
@@ -33,18 +35,6 @@ public class ModAdvancementProvider extends AdvancementProvider {
         super(output, registries, existingFileHelper, List.of(new ModAdvancements()));
     }
 
-    public static String advancementPath(String key, String type) {
-        return "advancements." + JadonsPies.MODID + "." + key + "." + type;
-    }
-
-    private static Component title(String key) {
-        return Component.translatable(advancementPath(key, "title"));
-    }
-
-    private static Component description(String key) {
-        return Component.translatable(advancementPath(key, "description"));
-    }
-
     public static final String PIE_BEGINNINGS = "pie_beginnings";
     public static final String BAKE_UNTIL_DONE = "bake_until_done";
     public static final String HONEY_CURE = "honey_cure";
@@ -54,9 +44,9 @@ public class ModAdvancementProvider extends AdvancementProvider {
     private static final class ModAdvancements implements AdvancementGenerator {
         @Override
         public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver, ExistingFileHelper existingFileHelper) {
-            List<Item> reqPies = new ArrayList<>();
-            ModItems.PIES.forEach(pie -> reqPies.add(pie.get()));
-            reqPies.add(Items.PUMPKIN_PIE);
+            List<Item> allPies = new ArrayList<>();
+            ModItems.PIES.forEach(pie -> allPies.add(pie.get()));
+            allPies.add(Items.PUMPKIN_PIE);
 
             // Pie Beginnings
             Advancement.Builder breakingBreadBuilder = Advancement.Builder.advancement()
@@ -72,7 +62,7 @@ public class ModAdvancementProvider extends AdvancementProvider {
                     )
                     .requirements(AdvancementRequirements.Strategy.OR);
 
-            for (Item pie : reqPies) {
+            for (Item pie : allPies) {
                 String pieName = BuiltInRegistries.ITEM.getKey(pie).getPath();
                 breakingBreadBuilder.addCriterion(
                         "has_" + pieName,
@@ -148,7 +138,7 @@ public class ModAdvancementProvider extends AdvancementProvider {
                     .display(
                             ModItems.HONEY_PIE.get(),
                             title(BAD_FOR_BEES),
-                            description(BAD_FOR_BEES),
+                            description(BAD_FOR_BEES, PiesThresholdEvents.HONEY_PIE_THRESHOLD),
                             null,
                             AdvancementType.TASK,
                             true,
@@ -184,7 +174,7 @@ public class ModAdvancementProvider extends AdvancementProvider {
                     )
                     .requirements(AdvancementRequirements.Strategy.AND);
 
-            for (Item pie : reqPies) {
+            for (Item pie : allPies) {
                 String pieName = BuiltInRegistries.ITEM.getKey(pie).getPath();
                 ResourceLocation recipeId = ResourceLocation.fromNamespaceAndPath(
                         BuiltInRegistries.ITEM.getKey(pie).getNamespace(),
@@ -202,5 +192,17 @@ public class ModAdvancementProvider extends AdvancementProvider {
                     existingFileHelper
             );
         }
+    }
+
+    private static Component title(String key) {
+        return Component.translatable(ModTranslationKeys.advancement(key, "title"));
+    }
+
+    private static Component description(String key) {
+        return Component.translatable(ModTranslationKeys.advancement(key, "description"));
+    }
+
+    private static Component description(String key, int threshold) {
+        return Component.translatable(ModTranslationKeys.advancement(key, "description"), threshold);
     }
 }
