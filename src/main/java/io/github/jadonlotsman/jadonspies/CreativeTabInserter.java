@@ -18,6 +18,7 @@ public class CreativeTabInserter {
             ModItems.MUSHROOM_PIE,
             ModItems.CHICKEN_PIE,
             ModItems.APPLE_PIE,
+            ModItems.POPPY_PIE,
             ModItems.HONEY_PIE,
             ModItems.SWEET_BERRY_PIE,
             ModItems.COCOA_PIE

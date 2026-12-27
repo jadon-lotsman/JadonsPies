@@ -103,6 +103,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_mushroom", has(Tags.Items.MUSHROOMS))
                 .save(output);
 
+        // POPPY_PIE
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.POPPY_PIE.get(), 1)
+                .requires(Items.POPPY)
+                .requires(Items.SUGAR)
+                .requires(Items.EGG)
+                .unlockedBy("has_poppy", has(Items.POPPY))
+                .save(output);
+
         // POTATO_PIE
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.POTATO_PIE.get(), 1)
                 .requires(Items.BAKED_POTATO)

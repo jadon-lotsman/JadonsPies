@@ -31,6 +31,7 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.COCOA_PIE, "Cocoa Pie");
         addItem(ModItems.HONEY_PIE, "Honey Pie");
         addItem(ModItems.MUSHROOM_PIE, "Mushroom Pie");
+        addItem(ModItems.POPPY_PIE, "Poppy Pie");
         addItem(ModItems.POTATO_PIE, "Potato Pie");
         addItem(ModItems.SWEET_BERRY_PIE, "Sweet Berry Pie");
 
@@ -68,6 +69,7 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.COCOA_PIE, "Шоколадный пирог");
         addItem(ModItems.HONEY_PIE, "Медовик");
         addItem(ModItems.MUSHROOM_PIE, "Пирог с грибами");
+        addItem(ModItems.POPPY_PIE, "Пирог с маком");
         addItem(ModItems.POTATO_PIE, "Картофельный пирог");
         addItem(ModItems.SWEET_BERRY_PIE, "Пирог со сладкими ягодами");
 

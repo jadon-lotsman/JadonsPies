@@ -54,8 +54,11 @@ public class ModItems {
     public static final DeferredItem<Item> MUSHROOM_PIE
             = registerPie("mushroom_pie", 6, 0.55F);
 
+    public static final DeferredItem<Item> POPPY_PIE
+            = registerPie("poppy_pie", 5, 0.55F);
+
     public static final DeferredItem<Item> POTATO_PIE
-            = registerPie("potato_pie", 7, 0.6F);
+            = registerPie("potato_pie", 6, 0.6F);
 
     public static final DeferredItem<Item> SWEET_BERRY_PIE
             = registerPie("sweet_berry_pie", 6, 0.55F);

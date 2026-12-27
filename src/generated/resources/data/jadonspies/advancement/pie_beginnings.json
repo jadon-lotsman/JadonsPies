@@ -70,6 +70,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "has_poppy_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jadonspies:poppy_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "has_potato_pie": {
       "conditions": {
         "items": [
@@ -123,6 +133,7 @@
       "has_cocoa_pie",
       "has_honey_pie",
       "has_mushroom_pie",
+      "has_poppy_pie",
       "has_potato_pie",
       "has_sweet_berry_pie",
       "has_pumpkin_pie"
